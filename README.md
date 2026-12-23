@@ -2,7 +2,7 @@
 
 A 2D 8-bit run-and-fly side-scrolling shoot 'em up. Post-apocalyptic, adult, dirty, and nonsensical.
 
-**Status:** scaffold only. Scenes and scripts are placeholders with no gameplay yet.
+**Status:** early prototype. Press Play to try the movement lab, where you can control Mack and tune how he feels.
 
 ## Premise
 
@@ -36,7 +36,7 @@ Full story (with spoilers): [`docs/STORY.md`](docs/STORY.md).
    ```
 
 3. In the Godot Project Manager, choose **Import** and select `project.godot`.
-4. Press **F5** to run (on iPad, use the Play button). Expect Mack standing still on a gray screen until gameplay lands.
+4. Press **F5** to run (on iPad, use the Play button). This opens the movement lab.
 
 ### On iPad
 
@@ -49,6 +49,8 @@ Development happens in [Xogot](https://xogot.com), a Godot editor for iPad. Use 
 | Throttle left / right | Arrow keys or A / D | Left stick or D-pad |
 | Fly (hold) | Space | Bottom face button (A / Cross) |
 | Fire | J or X | Left face button (X / Square) |
+
+In the movement lab, Tab or the Start button opens the tuning panel, and touch buttons appear on screen.
 
 Change these in **Project Settings > Input Map**.
 

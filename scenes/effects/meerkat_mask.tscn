@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://2xjwbl3ea6y3"]
+
+[ext_resource type="Script" uid="uid://dvalog6m674vw" path="res://scripts/effects/loose_piece.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dx4rexe7qa2k1" path="res://assets/art/enemies/glow_dot_meerkat/meerkat_mask.png" id="2"]
+
+[node name="MeerkatMask" type="Sprite2D"]
+texture = ExtResource("2")
+script = ExtResource("1")
+velocity = Vector2(-70, -210)
+fall_acceleration = 520.0
+lifetime = 2.5

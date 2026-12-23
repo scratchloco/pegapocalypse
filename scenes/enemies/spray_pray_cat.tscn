@@ -2,16 +2,21 @@
 
 [ext_resource type="PackedScene" uid="uid://c4egtsj7qu0v0" path="res://scenes/enemies/obstacle_base.tscn" id="1"]
 [ext_resource type="Script" uid="uid://bga62ydkojbh5" path="res://scripts/enemies/spray_pray_cat.gd" id="2"]
-[ext_resource type="SpriteFrames" path="res://scenes/enemies/spray_pray_cat_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" uid="uid://1pk5pjglnm7" path="res://scenes/enemies/spray_pray_cat_frames.tres" id="frames"]
+[ext_resource type="PackedScene" uid="uid://cc7wpi4ofmtuc" path="res://scenes/enemies/gas_cloud.tscn" id="gas_scene"]
 
 [node name="SprayPrayCat" instance=ExtResource("1")]
 script = ExtResource("2")
+gas_scene = ExtResource("gas_scene")
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 position = Vector2(0, -5)
 sprite_frames = ExtResource("frames")
 animation = &"walk"
 autoplay = "walk"
+
+[node name="HealthComponent" parent="." index="1"]
+max_health = 3
 
 [node name="Muzzle" type="Marker2D" parent="." index="4"]
 position = Vector2(-30, -4)

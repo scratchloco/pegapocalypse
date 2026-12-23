@@ -74,18 +74,17 @@ The midground is 2160px wide and the screen shows 640px, so the level has about 
 
 ## Technical changes needed
 
-- **Layer 5, `EnemyProjectile`:** each shot gets a `Hitbox` on layer 5 and a `Hurtbox` that scans layer 3. Mack's `Hurtbox` scans layers 4 and 5.
-- **Used-up bolts:** a `Hurtbox` must tell the `Hitbox` it registered, so the bolt can remove itself.
+- **Done:** the `EnemyProjectile` layer, and shots that are used up on impact.
 - **Pickups:** scan for the player's body on layer 2, so they need no layer of their own.
 - **Level data:** a resource type holding each level's spawn list and boss, read by `ObstacleSpawner`.
-- **New scenes:** `robot_bomb`, `enemy_projectile_base`, `pickup_base`, and `boss_base`.
+- **New scenes:** `robot_bomb`, `pickup_base`, and `boss_base`.
 
 ## Milestones
 
 Do not start a milestone until the previous one is done.
 
 ### 1. Movement lab
-A permanent test scene, `movement_lab`, separate from the real game. Mack is a plain box.
+A permanent test scene, `movement_lab`, separate from the real game. Built. Needs playtesting.
 
 - Uses the same `player.tscn` as the real game, never a copy.
 - Live sliders for climb speed, sink speed, flight energy, and throttle speed, plus a way to save good values.

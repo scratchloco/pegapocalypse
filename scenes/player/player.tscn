@@ -3,16 +3,23 @@
 [ext_resource type="Script" uid="uid://d2f0qyb5cg3fc" path="res://scripts/player/player.gd" id="1"]
 [ext_resource type="Script" uid="uid://k1iytsra5gns" path="res://scripts/components/health_component.gd" id="2"]
 [ext_resource type="Script" uid="uid://dp8jlpgx18axx" path="res://scripts/components/hurtbox.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://dxxwpndpxn7ak" path="res://scenes/player/projectile.tscn" id="bolt"]
 [ext_resource type="Texture2D" uid="uid://b6qrlblsbxevk" path="res://assets/art/player/mack_muzzle_flash.png" id="flash"]
 [ext_resource type="SpriteFrames" path="res://scenes/player/mack_frames.tres" id="frames"]
+[ext_resource type="Resource" path="res://scenes/player/player_tuning.tres" id="tuning"]
 
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(48, 40)
+
+[sub_resource type="RectangleShape2D" id="hurt"]
+size = Vector2(40, 30)
 
 [node name="Player" type="CharacterBody2D"]
 collision_layer = 2
 collision_mask = 1
 script = ExtResource("1")
+tuning = ExtResource("tuning")
+projectile_scene = ExtResource("bolt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -12)
@@ -32,12 +39,13 @@ texture = ExtResource("flash")
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2")
+max_health = 3
 
 [node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_component")]
 collision_layer = 0
-collision_mask = 8
+collision_mask = 24
 script = ExtResource("3")
 health_component = NodePath("../HealthComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-shape = SubResource("body")
+shape = SubResource("hurt")

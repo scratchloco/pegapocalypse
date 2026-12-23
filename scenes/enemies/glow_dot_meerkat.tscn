@@ -2,15 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://c4egtsj7qu0v0" path="res://scenes/enemies/obstacle_base.tscn" id="1"]
 [ext_resource type="Script" uid="uid://bkyh5l3csxjqt" path="res://scripts/enemies/glow_dot_meerkat.gd" id="2"]
-[ext_resource type="SpriteFrames" path="res://scenes/enemies/glow_dot_meerkat_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" uid="uid://bcvj8ooxn6r3p" path="res://scenes/enemies/glow_dot_meerkat_frames.tres" id="frames"]
+[ext_resource type="PackedScene" uid="uid://cl6deyhxwm8be" path="res://scenes/enemies/laser_bolt.tscn" id="laser_scene"]
+[ext_resource type="PackedScene" uid="uid://2xjwbl3ea6y3" path="res://scenes/effects/meerkat_mask.tscn" id="mask_scene"]
 
 [node name="GlowDotMeerkat" instance=ExtResource("1")]
 script = ExtResource("2")
+laser_scene = ExtResource("laser_scene")
+mask_scene = ExtResource("mask_scene")
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 sprite_frames = ExtResource("frames")
 animation = &"hover"
 autoplay = "hover"
+
+[node name="HealthComponent" parent="." index="1"]
+max_health = 1
 
 [node name="Muzzle" type="Marker2D" parent="." index="4"]
 position = Vector2(-26, 20)

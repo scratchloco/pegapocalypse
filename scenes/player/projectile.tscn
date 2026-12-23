@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5t11qng2oeit" path="res://scripts/player/projectile.gd" id="1"]
 [ext_resource type="Script" uid="uid://cqjscp72r1mdp" path="res://scripts/components/hitbox.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://b601snwiyhkw2" path="res://scenes/effects/hit_spark.tscn" id="spark"]
 [ext_resource type="Texture2D" uid="uid://b5hwvis8in557" path="res://assets/art/player/mack_horn_bolt.png" id="tex"]
 
 [sub_resource type="RectangleShape2D" id="bolt"]
@@ -9,6 +10,7 @@ size = Vector2(20, 6)
 
 [node name="Projectile" type="Node2D"]
 script = ExtResource("1")
+spark_scene = ExtResource("spark")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("tex")
@@ -17,6 +19,7 @@ texture = ExtResource("tex")
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("2")
+single_use = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 shape = SubResource("bolt")

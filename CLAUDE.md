@@ -3,7 +3,7 @@
 2D 8-bit run-and-fly side-scrolling shmup. Post-apocalyptic, adult, and nonsensical, with dry, dirty humor played straight.
 Hero: **Mack**, a Pegacorn (cigars, whisky, dry humor) whose horn fires his bolts. Villain: **LionMayne**.
 
-**Status:** scaffold only. `# TODO` comments mark where logic belongs.
+**Status:** Milestone 1, movement lab. Mack, damage, and three enemies work. `# TODO` comments mark what is missing.
 
 Story, character voices, and writing rules: `docs/STORY.md`.
 
@@ -27,6 +27,13 @@ There is no gravity flip or ceiling running. That mechanic was removed.
 
 Left/Right shifts Mack within the 640px play area.
 Input actions: `move_left`, `move_right`, `fly`, `fire`.
+Hold `fly` to climb, release to sink. Climbing drains `energy`; running refills it. Once empty, Mack must land and release the button before climbing again.
+All movement numbers live in `scenes/player/player_tuning.tres` (`PlayerTuning`). Never hardcode them in `player.gd`.
+
+## Movement lab
+
+`scenes/lab/movement_lab.tscn` runs when you press Play. It wraps the real `main.tscn`, so tuning Mack there tunes him everywhere. Lab-only code stays in `scripts/lab/`.
+Point `run/main_scene` back to `scenes/main/main.tscn` once the main scene has its own gameplay.
 
 ## Collision
 
@@ -36,6 +43,7 @@ Input actions: `move_left`, `move_right`, `fly`, `fire`.
 | 2 | `Player` | 2 |
 | 3 | `PlayerProjectile` | 4 |
 | 4 | `ObstacleEnemy` | 8 |
+| 5 | `EnemyProjectile` | 16 |
 
 A `Hitbox` deals damage and is detected. A `Hurtbox` receives damage and does the detecting.
 
@@ -43,10 +51,16 @@ A `Hitbox` deals damage and is detected. A `Hurtbox` receives damage and does th
 |---|---|---|
 | Floor, Ceiling | 1 | none |
 | Player body | 2 | 1 |
-| Player `Hurtbox` | none | 4 |
+| Player `Hurtbox` | none | 4, 5 |
 | Projectile `Hitbox` | 3 | none |
 | Enemy `Hitbox` | 4 | none |
 | Enemy `Hurtbox` | none | 3 |
+| Enemy shot `Hitbox` | 5 | none |
+| Enemy shot `Hurtbox` | none | 3 |
+| Gas cloud | none | 2 |
+
+Shots set `single_use = true` on their `Hitbox`. Gas is an effect, not a shot: it slows Mack, does no damage, and bolts pass through.
+Enemies cannot be hurt until they are on screen (`ObstacleBase.VULNERABLE_X`).
 
 ## Roster
 
@@ -110,17 +124,16 @@ After any script or scene change, run these with the Godot 4.8 binary:
 ```sh
 godot --headless --path . --import
 godot --headless --path . --quit-after 60
+godot --headless --path . res://scenes/main/main.tscn --quit-after 60
 ```
 
-Neither may print `ERROR` or `SCRIPT ERROR`.
+None may print `ERROR` or `SCRIPT ERROR`.
 
 ## Plan and pending decisions
 
 `docs/PLAN.md` holds the full plan, milestones, and level outline. Decided but not built yet:
 
-- Enemy shots move to a new layer 5, `EnemyProjectile`. Mack's bolts hit them.
-- Flight: hold `fly` to rise, release to sink. The feel gets settled in `movement_lab`.
 - Scope is Chapter 1 only. See the plan for which enemies are in it.
-- Three health, with pickups for health and lives.
+- Pickups for health and lives. Mack already has three health.
 - Robot Bomb joins the roster as an early enemy.
 - Each level ends in a boss. LionMayne ends each chapter, stronger each time.

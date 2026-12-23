@@ -2,16 +2,21 @@
 
 [ext_resource type="PackedScene" uid="uid://c4egtsj7qu0v0" path="res://scenes/enemies/obstacle_base.tscn" id="1"]
 [ext_resource type="Script" uid="uid://b43lswkkvpb60" path="res://scripts/enemies/hairball_tabby.gd" id="2"]
-[ext_resource type="SpriteFrames" path="res://scenes/enemies/hairball_tabby_frames.tres" id="frames"]
+[ext_resource type="SpriteFrames" uid="uid://dhihuekxa4h0s" path="res://scenes/enemies/hairball_tabby_frames.tres" id="frames"]
+[ext_resource type="PackedScene" uid="uid://of0xmobww547" path="res://scenes/enemies/sludge_ball.tscn" id="sludge_ball_scene"]
 
 [node name="HairballTabby" instance=ExtResource("1")]
 script = ExtResource("2")
+sludge_ball_scene = ExtResource("sludge_ball_scene")
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 position = Vector2(0, -6)
 sprite_frames = ExtResource("frames")
 animation = &"walk"
 autoplay = "walk"
+
+[node name="HealthComponent" parent="." index="1"]
+max_health = 2
 
 [node name="Muzzle" type="Marker2D" parent="." index="4"]
 position = Vector2(-23, -18)

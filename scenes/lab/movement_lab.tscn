@@ -1,0 +1,292 @@
+[gd_scene format=3 uid="uid://0xv7kby6iird"]
+
+[ext_resource type="PackedScene" uid="uid://dk340ri7m1ool" path="res://scenes/enemies/spray_pray_cat.tscn" id="gas"]
+[ext_resource type="PackedScene" uid="uid://lrv46j2krr6l" path="res://scenes/lab/lab_gate.tscn" id="gate"]
+[ext_resource type="Script" uid="uid://0xhgysyfv0wg" path="res://scripts/lab/movement_lab.gd" id="lab"]
+[ext_resource type="PackedScene" uid="uid://bg8os0hjg6ofo" path="res://scenes/main/main.tscn" id="main"]
+[ext_resource type="PackedScene" uid="uid://drwoifmax1ja5" path="res://scenes/enemies/glow_dot_meerkat.tscn" id="meerkat"]
+[ext_resource type="Script" uid="uid://q0bau5iyraru" path="res://scripts/lab/tuning_panel.gd" id="panel"]
+[ext_resource type="PackedScene" uid="uid://28tug1w5y52a" path="res://scenes/enemies/hairball_tabby.tscn" id="tabby"]
+[ext_resource type="Script" uid="uid://c3vcgir4eb5k5" path="res://scripts/ui/touch_action_button.gd" id="touch"]
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.72, 0.25, 1)
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.32, 0.27, 0.4, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.22, 0.18, 0.28, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.75, 0.72, 0.8, 1)
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.36, 0.85, 0.78, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.08, 0.13, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.5, 0.62, 1)
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.3, 0.27, 0.36, 1)
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(0.36, 0.85, 0.78, 1)
+
+[sub_resource type="Theme" id="theme"]
+default_font_size = 11
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/styles/focus = SubResource("focus")
+Button/styles/hover = SubResource("hover")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
+CheckButton/colors/font_color = Color(1, 1, 1, 1)
+CheckButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+CheckButton/styles/focus = SubResource("focus")
+CheckButton/styles/hover = SubResource("panel")
+CheckButton/styles/hover_pressed = SubResource("panel")
+CheckButton/styles/normal = SubResource("panel")
+CheckButton/styles/pressed = SubResource("panel")
+PanelContainer/styles/panel = SubResource("panel")
+ProgressBar/styles/background = SubResource("track")
+ProgressBar/styles/fill = SubResource("fill")
+
+[node name="MovementLab" type="Node"]
+process_mode = 3
+script = ExtResource("lab")
+gate_scene = ExtResource("gate")
+ground_enemies = Array[PackedScene]([ExtResource("tabby"), ExtResource("gas")])
+air_enemies = Array[PackedScene]([ExtResource("meerkat")])
+
+[node name="World" parent="." instance=ExtResource("main")]
+process_mode = 1
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Touch" type="Node2D" parent="UI"]
+unique_name_in_owner = true
+process_mode = 1
+
+[node name="Left" type="TouchScreenButton" parent="UI/Touch"]
+unique_name_in_owner = true
+action = "move_left"
+script = ExtResource("touch")
+label = "LEFT"
+button_size = Vector2(64, 52)
+
+[node name="Right" type="TouchScreenButton" parent="UI/Touch"]
+unique_name_in_owner = true
+action = "move_right"
+script = ExtResource("touch")
+label = "RIGHT"
+button_size = Vector2(64, 52)
+
+[node name="Fire" type="TouchScreenButton" parent="UI/Touch"]
+unique_name_in_owner = true
+action = "fire"
+script = ExtResource("touch")
+label = "FIRE"
+button_size = Vector2(84, 52)
+
+[node name="Fly" type="TouchScreenButton" parent="UI/Touch"]
+unique_name_in_owner = true
+action = "fly"
+script = ExtResource("touch")
+label = "FLY"
+button_size = Vector2(84, 52)
+
+[node name="Root" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = SubResource("theme")
+
+[node name="Readout" type="PanelContainer" parent="UI/Root"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+mouse_filter = 2
+
+[node name="Lines" type="VBoxContainer" parent="UI/Root/Readout"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="StateLabel" type="Label" parent="UI/Root/Readout/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="UI/Root/Readout/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Energy" type="HBoxContainer" parent="UI/Root/Readout/Lines"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Root/Readout/Lines/Energy"]
+layout_mode = 2
+text = "Flight"
+
+[node name="EnergyBar" type="ProgressBar" parent="UI/Root/Readout/Lines/Energy"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+
+[node name="Bar" type="HBoxContainer" parent="UI/Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -6.0
+offset_top = 6.0
+offset_right = -6.0
+grow_horizontal = 0
+
+[node name="GatesToggle" type="CheckButton" parent="UI/Root/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+button_pressed = true
+text = "Gates"
+
+[node name="EnemiesToggle" type="CheckButton" parent="UI/Root/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+button_pressed = false
+text = "Enemies"
+
+[node name="ResetButton" type="Button" parent="UI/Root/Bar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 26)
+layout_mode = 2
+focus_mode = 0
+text = "Reset"
+
+[node name="TuneButton" type="Button" parent="UI/Root/Bar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 26)
+layout_mode = 2
+focus_mode = 0
+text = "Tune"
+
+[node name="TuningPanel" type="PanelContainer" parent="UI/Root"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("panel")
+
+[node name="Margin" type="MarginContainer" parent="UI/Root/TuningPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="Rows" type="VBoxContainer" parent="UI/Root/TuningPanel/Margin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/Root/TuningPanel/Margin/Rows"]
+layout_mode = 2
+text = "Tune Mack (paused)"
+
+[node name="Sliders" type="VBoxContainer" parent="UI/Root/TuningPanel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Unlimited" type="CheckButton" parent="UI/Root/TuningPanel/Margin/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+text = "Unlimited flight"
+
+[node name="Status" type="Label" parent="UI/Root/TuningPanel/Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="UI/Root/TuningPanel/Margin/Rows"]
+layout_mode = 2
+
+[node name="Save" type="Button" parent="UI/Root/TuningPanel/Margin/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save"
+
+[node name="Copy" type="Button" parent="UI/Root/TuningPanel/Margin/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Copy values"
+
+[node name="Defaults" type="Button" parent="UI/Root/TuningPanel/Margin/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Defaults"
+
+[node name="Close" type="Button" parent="UI/Root/TuningPanel/Margin/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Close"

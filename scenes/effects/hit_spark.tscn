@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b601snwiyhkw2"]
+
+[ext_resource type="Script" uid="uid://dvalog6m674vw" path="res://scripts/effects/loose_piece.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cth0giehhsesb" path="res://assets/art/effects/hit_spark.png" id="2"]
+
+[node name="HitSpark" type="Sprite2D"]
+texture = ExtResource("2")
+script = ExtResource("1")
+lifetime = 0.14

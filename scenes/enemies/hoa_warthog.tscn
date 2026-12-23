@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dtfgcwcmswf52"]
+
+[ext_resource type="PackedScene" uid="uid://c4egtsj7qu0v0" path="res://scenes/enemies/obstacle_base.tscn" id="1"]
+[ext_resource type="Script" uid="uid://h3q4ubwsrwr2" path="res://scripts/enemies/hoa_warthog.gd" id="2"]
+
+[node name="HoaWarthog" instance=ExtResource("1")]
+script = ExtResource("2")

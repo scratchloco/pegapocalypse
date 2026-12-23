@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ckku8sx1whuf1"]
+
+[ext_resource type="PackedScene" uid="uid://c4egtsj7qu0v0" path="res://scenes/enemies/obstacle_base.tscn" id="1"]
+[ext_resource type="Script" uid="uid://ckkpu6sqjpdk2" path="res://scripts/enemies/teapot_enemy.gd" id="2"]
+
+[node name="TeapotEnemy" instance=ExtResource("1")]
+script = ExtResource("2")

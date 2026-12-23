@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c0gukl86lertr"]
+
+[ext_resource type="PackedScene" uid="uid://c4egtsj7qu0v0" path="res://scenes/enemies/obstacle_base.tscn" id="1"]
+[ext_resource type="Script" uid="uid://dfc7q1b0y7yaf" path="res://scripts/enemies/spiky_drone.gd" id="2"]
+
+[node name="SpikyDrone" instance=ExtResource("1")]
+script = ExtResource("2")
+is_destructible = false

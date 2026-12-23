@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cjmxx7lkp65x0"]
+
+[ext_resource type="PackedScene" uid="uid://c4egtsj7qu0v0" path="res://scenes/enemies/obstacle_base.tscn" id="1"]
+[ext_resource type="Script" uid="uid://csg6hypabeyo8" path="res://scripts/enemies/flying_monkey.gd" id="2"]
+
+[node name="FlyingMonkey" instance=ExtResource("1")]
+script = ExtResource("2")

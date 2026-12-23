@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://befn0s7ga72br"]
+
+[ext_resource type="Script" uid="uid://bwdlyxy3661mu" path="res://scripts/ui/hud.gd" id="1"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,22 @@
+# Godot 4+ (do NOT ignore *.import or *.uid: both belong in version control)
+.godot/
+.nomedia
+*.tmp
+~*.dll
+
+# Imported translations (generated from CSV files)
+*.translation
+
+# Export credentials and outputs
+export_credentials.cfg
+/build/
+/android/
+*.exe
+*.apk
+*.aab
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

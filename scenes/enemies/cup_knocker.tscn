@@ -2,6 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://c4egtsj7qu0v0" path="res://scenes/enemies/obstacle_base.tscn" id="1"]
 [ext_resource type="Script" uid="uid://c3qsnjak8r2og" path="res://scripts/enemies/cup_knocker.gd" id="2"]
+[ext_resource type="SpriteFrames" path="res://scenes/enemies/cup_knocker_frames.tres" id="frames"]
 
 [node name="CupKnocker" instance=ExtResource("1")]
 script = ExtResource("2")
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+autoplay = "idle"

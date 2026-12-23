@@ -2,6 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://c4egtsj7qu0v0" path="res://scenes/enemies/obstacle_base.tscn" id="1"]
 [ext_resource type="Script" uid="uid://maak51kgtamw" path="res://scripts/enemies/bodega_raccoon.gd" id="2"]
+[ext_resource type="SpriteFrames" path="res://scenes/enemies/bodega_raccoon_frames.tres" id="frames"]
 
 [node name="BodegaRaccoon" instance=ExtResource("1")]
 script = ExtResource("2")
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+position = Vector2(0, -3)
+sprite_frames = ExtResource("frames")
+animation = &"idle"
+autoplay = "idle"

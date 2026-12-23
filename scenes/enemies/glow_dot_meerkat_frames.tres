@@ -1,0 +1,48 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bcvj8ooxn6r3p"]
+
+[ext_resource type="Texture2D" uid="uid://jfiq6etsds6u" path="res://assets/art/enemies/glow_dot_meerkat/glow_dot_meerkat_hit.png" id="1_eup2h"]
+[ext_resource type="Texture2D" uid="uid://ly57yyxrxq6m" path="res://assets/art/enemies/glow_dot_meerkat/glow_dot_meerkat_hover_1.png" id="hover_1"]
+[ext_resource type="Texture2D" uid="uid://c7832ubjrnb7g" path="res://assets/art/enemies/glow_dot_meerkat/glow_dot_meerkat_hover_1_fire.png" id="hover_1_fire"]
+[ext_resource type="Texture2D" uid="uid://umfjdt0i22b3" path="res://assets/art/enemies/glow_dot_meerkat/glow_dot_meerkat_hover_2.png" id="hover_2"]
+[ext_resource type="Texture2D" uid="uid://sjvengbtdoow" path="res://assets/art/enemies/glow_dot_meerkat/glow_dot_meerkat_hover_2_fire.png" id="hover_2_fire"]
+[ext_resource type="Texture2D" uid="uid://cl3iwtrjxgdrj" path="res://assets/art/enemies/glow_dot_meerkat/glow_dot_meerkat_hover_3.png" id="hover_3"]
+[ext_resource type="Texture2D" uid="uid://dln6k6nkl8l4d" path="res://assets/art/enemies/glow_dot_meerkat/glow_dot_meerkat_hover_3_fire.png" id="hover_3_fire"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_eup2h")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("hover_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hover_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hover_3")
+}],
+"loop": 1,
+"name": &"hover",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("hover_1_fire")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hover_2_fire")
+}, {
+"duration": 1.0,
+"texture": ExtResource("hover_3_fire")
+}],
+"loop": 1,
+"name": &"hover_fire",
+"speed": 12.0
+}]

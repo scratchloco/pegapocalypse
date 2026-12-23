@@ -1,0 +1,60 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dhihuekxa4h0s"]
+
+[ext_resource type="Texture2D" uid="uid://b7v086vq03t3l" path="res://assets/art/enemies/hairball_tabby/hairball_tabby_hit.png" id="1_ep4tj"]
+[ext_resource type="Texture2D" uid="uid://du0f0w2ahosfv" path="res://assets/art/enemies/hairball_tabby/hairball_tabby_idle.png" id="idle"]
+[ext_resource type="Texture2D" uid="uid://brkkkgind81kv" path="res://assets/art/enemies/hairball_tabby/hairball_tabby_throw.png" id="throw"]
+[ext_resource type="Texture2D" uid="uid://bhcjbvrvo650" path="res://assets/art/enemies/hairball_tabby/hairball_tabby_walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" uid="uid://dx1rjl2au6vws" path="res://assets/art/enemies/hairball_tabby/hairball_tabby_walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" uid="uid://cus1cvvginfu4" path="res://assets/art/enemies/hairball_tabby/hairball_tabby_walk_throw.png" id="walk_throw"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ep4tj")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("throw")
+}],
+"loop": 1,
+"name": &"throw",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("walk_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("walk_throw")
+}],
+"loop": 1,
+"name": &"walk_throw",
+"speed": 1.0
+}]

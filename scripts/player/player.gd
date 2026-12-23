@@ -3,9 +3,8 @@ extends CharacterBody2D
 ## Mack, the Pegacorn.
 
 enum MovementState {
-	GROUND_RUN, ## Running along the floor.
-	CEILING_RUN, ## Inverted (flip_v = true), running along the ceiling.
-	FLYING, ## Mid-air between the two, with brief flap/hover control.
+	GROUND_RUN, ## Running along the ground.
+	FLYING, ## In the air.
 }
 
 var state: MovementState = MovementState.GROUND_RUN

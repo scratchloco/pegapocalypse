@@ -1,0 +1,75 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/player/mack_idle.png" id="idle"]
+[ext_resource type="Texture2D" path="res://assets/art/player/mack_run_1.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://assets/art/player/mack_run_2.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://assets/art/player/mack_fly_up.png" id="fly_up"]
+[ext_resource type="Texture2D" path="res://assets/art/player/mack_fly_down.png" id="fly_down"]
+[ext_resource type="Texture2D" path="res://assets/art/player/mack_idle_fire.png" id="idle_fire"]
+[ext_resource type="Texture2D" path="res://assets/art/player/mack_run_1_fire.png" id="run_1_fire"]
+[ext_resource type="Texture2D" path="res://assets/art/player/mack_run_2_fire.png" id="run_2_fire"]
+[ext_resource type="Texture2D" path="res://assets/art/player/mack_fly_up_fire.png" id="fly_up_fire"]
+[ext_resource type="Texture2D" path="res://assets/art/player/mack_fly_down_fire.png" id="fly_down_fire"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("run_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("run_2")
+}],
+"loop": true,
+"name": &"run",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("fly_up")
+}, {
+"duration": 1.0,
+"texture": ExtResource("fly_down")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle_fire")
+}],
+"loop": true,
+"name": &"idle_fire",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("run_1_fire")
+}, {
+"duration": 1.0,
+"texture": ExtResource("run_2_fire")
+}],
+"loop": true,
+"name": &"run_fire",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("fly_up_fire")
+}, {
+"duration": 1.0,
+"texture": ExtResource("fly_down_fire")
+}],
+"loop": true,
+"name": &"fly_fire",
+"speed": 5.0
+}]

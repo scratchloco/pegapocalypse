@@ -94,8 +94,12 @@ godot --headless --path . --quit-after 60
 
 Neither may print `ERROR` or `SCRIPT ERROR`.
 
-## Open design questions
+## Plan and pending decisions
 
-- Enemy projectiles have no collision layer of their own. On layer 4, Mack's bolts can hit them too.
-- Hover input is undecided: hold `flip_gravity`, or a separate action.
-- Robot bombs appear in the premise but not in the roster. LionMayne has no boss entry.
+`docs/PLAN.md` holds the full plan, milestones, and level outline. Decided but not built yet:
+
+- Enemy shots move to a new layer 5, `EnemyProjectile`. Mack's bolts hit them.
+- Hover: hold `flip_gravity` while flying.
+- Three health, with pickups for health and lives.
+- Robot Bomb joins the roster as an early enemy.
+- Each level ends in a boss. LionMayne ends each chapter, stronger each time.
